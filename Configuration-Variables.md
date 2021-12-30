@@ -1,5 +1,3 @@
-# Configuration Variables
-
 Below is a full list of variables that can be provided as environment variables in the `docker-compose.yml` file to the backup container.
 
 ### Core Variables
