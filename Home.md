@@ -45,7 +45,8 @@ Once the options are set on your server container(s), you will want to add anoth
 
 The service should always depend on all the bedrock servers listed in your `docker-compose.yml` file. We want to let the minecraft servers start before taking a backup on launch. It is recommended to set `container_name` for each server that will be backed up for ease of configuration later.
 
-In most cases, you only need to configure the timezone for the container, but there are more variables available. [A full list is available here](doc/VARIABLES.md).
+In most cases, you only need to configure the timezone for the container, but there are more variables available. [A full list is available here](https://github.com/Kaiede/docker-minecraft-bedrock-backup/wiki/Docker-Variables).
+
 * `TZ`: This sets the timezone. It is optional, but it will use GMT if not set.
 
 > NOTE: BACKUP_INTERVAL is now part of the configuration file, and has been deprecated. It is currently still supported, but it is recommended to move to specifying the schedule in the configuration YAML.
@@ -57,11 +58,13 @@ For the volumes, they need to be configured as such:
 
 ### Configure Permissions
 
-In many cases, the default behavior of having the user and group set from your `/backups` folder will work fine and is recommended. However, if you need to override this or are having permissions issues, [more detail is available here](doc/PERMISSIONS.md).
+In many cases, the default behavior of having the user and group set from your `/backups` folder will work fine and is recommended. In this case, the backups folder should be owned by an account with the ability to attach to docker containers, and be part of the docker group (ex. `me:docker`)
+
+See [Permissions](https://github.com/Kaiede/docker-minecraft-bedrock-backup/wiki/Permissions) for more details.
 
 ### Configure Backup Service
 
-Inside your backups folder, you will need to create a `config.yml` file. A quick overview is below, while [more detail is available here](doc/TOOL_CONFIG.md)
+Inside your backups folder, you will need to create a `config.yml` file. A quick overview is below, while [more detail is available here](https://github.com/Kaiede/docker-minecraft-bedrock-backup/wiki/Configuration-File)
 
 > NOTE: The previous JSON format is still supported in backwards-compatibility, but it is recommended to switch to using YAML, which is more readable
 
@@ -87,8 +90,12 @@ Make sure to put each server under the correct heading, as doing live backups is
 
 Currently, the schedule only supports the `interval` setting. This can be set to be in terms of seconds, minutes or hours. So `600s`, `60m` or `3h` are all valid ways to specify the interface. 
 
-The basic trim settings above will keep backups for 14 days, only keep 1 backup per day after 2 days, and always keep a minimum of 2 backups per world. Trimming is [discussed in detail here](doc/TOOL_CONFIG.md). 
+The basic trim settings above will keep backups for 14 days, only keep 1 backup per day after 2 days, and always keep a minimum of 2 backups per world. Trimming is [discussed in detail here](https://github.com/Kaiede/docker-minecraft-bedrock-backup/wiki/Configuration-File). 
 
 ### Run
 
 Run `docker-compose up` once the above steps are done to verify via the console that the first backup is successful. Then you can stop the containers and restart them using `docker-compose start` to run them in the background like you normally would. 
+
+### Restoring Backups
+
+See [Restoring Backups](https://github.com/Kaiede/docker-minecraft-bedrock-backup/wiki/Restoring-Backups)
