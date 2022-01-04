@@ -11,7 +11,14 @@ containers:
       worlds:
         - <world path>
 schedule:
+  daily: <time of day>
   interval: <interval>
+  startupDelay: <interval>
+
+  onPlayerLogin: <true/false>
+  onPlayerLogout: <true/false>
+  onLastLogout: <true/false>
+  minInterval: <interval>
 trim:
   trimDays: 2
   keepDays: 14
@@ -32,7 +39,17 @@ This section lists all the servers to be backed up, and informs the tool how to 
 
 ### Schedule
 
-* `interval`: This is the timing on backups, specified in hours, minutes, or seconds. So you can use values like: `600s`, `60m` or `3h` to set how often the backup is kicked off. 
+* `daily`: This can be used instead of `interval` to set a time of day to trigger a backup. It uses 24-hour time, so valid values are things like "02:30" for 2:30 AM or "23:00" for 11 PM. It relies on TZ being set properly for the container as it will default to UTC time if TZ is not set. 
+
+* `interval`: This is the timing on backups, specified in hours, minutes, or seconds. So you can use values like: `600s`, `60m` or `3h` to set how often the backup is kicked off. Cannot be used with `daily`.
+
+* `startupDelay`: This delays the first backup after the container starts, specified in hours, minutes or seconds. This can be useful to give a server time to fully start up in the case of Java, or to just avoid an immediate backup when using `interval`.
+
+* `onPlayerLogin`/`onPlayerLogout`/`onLastLogout`: Perform a backup when the specific event happens when set to true. So every time a player logs in, logs out, or the last player logs out, a backup can be fired. The last one is ideal for Java servers where a backup can easily take many seconds to complete even with an SSD, so avoiding running backups while players are connected can help. 
+
+* `minInterval`: Limit the frequency of backups, specified in hours, minutes, or seconds. Useful for limiting how often backups are fired by server events, but also impacts backups fired by `interval` (in case both are used), but not `daily`. 
+
+Good practice here would be to use a `daily` backup along with something like `onLastLogout` along with `minInterval` to have control over how many backups are generated during the day, but still get one good snapshot. Especially if you can run the daily backup before the files are uploaded to a different service or storage provider.
 
 ### Trim
 
