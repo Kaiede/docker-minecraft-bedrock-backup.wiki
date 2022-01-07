@@ -45,7 +45,7 @@ This section lists all the servers to be backed up, and informs the tool how to 
 
 * `startupDelay`: This delays the first backup after the container starts, specified in hours, minutes or seconds. This can be useful to give a server time to fully start up in the case of Java, or to just avoid an immediate backup when using `interval`.
 
-* `onPlayerLogin`/`onPlayerLogout`/`onLastLogout`: Perform a backup when the specific event happens when set to true. So every time a player logs in, logs out, or the last player logs out, a backup can be fired. The last one is ideal for Java servers where a backup can easily take many seconds to complete even with an SSD, so avoiding running backups while players are connected can help. 
+* `onPlayerLogin`/`onPlayerLogout`/`onLastLogout`: Perform a backup when the specific event happens when set to true. So every time a player logs in, logs out, or the last player logs out, a backup can be fired. The last one is ideal for Java servers where a backup can easily take many seconds to complete even with an SSD, so avoiding running backups while players are connected can help. Unlike `interval` and `daily` backups, these only backup the container that fired the event. 
 
 * `minInterval`: Limit the frequency of backups, specified in hours, minutes, or seconds. Useful for limiting how often backups are fired by server events, but also impacts backups fired by `interval` (in case both are used), but not `daily`. 
 
@@ -65,7 +65,9 @@ It is controlled by the following settings:
 
 ### Logging Level
 
-* `loggingLevel`: This can be set to `debug` or `trace` to enable extra logging for diagnostic purposes. In most cases, it's fine to leave it out of your config file unless reporting a bug. 
+By default the service will log all messages, warnings, and errors. If looking to get a very noisy log, or trying to diagnose issues, you can add the below setting to your configuration to get at additional detail. 
+
+* `loggingLevel`: This can be set to `debug` or `trace` to enable extra logging for diagnostic purposes. 
 
 ### Ownership
 
