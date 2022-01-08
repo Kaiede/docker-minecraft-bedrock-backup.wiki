@@ -37,6 +37,7 @@ Once the options are set on your server container(s), you will want to add anoth
       - "bedrock_server"
     environment:
       TZ: "America/Los_Angeles"
+    tty: true
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - /opt/bedrock/backups:/backups
@@ -55,6 +56,8 @@ For the volumes, they need to be configured as such:
 * Map in `docker.sock`. The above example should work fine for when docker runs as root. When running rootless, take the value you found earlier and include it like so: `/run/user/1000/docker.sock:/var/run/docker.sock`
 * Map in your backups folder. In our example, we put it at `/opt/bedrock/backups` on our host. It should always be mapped into `/backups` in the container.
 * Map in each server folder. This can be mapped anywhere in the container, but we use `/server` above for simplicity.
+
+Currently, `tty: true` is required to get the full logs from the service.
 
 ### Configure Permissions
 
